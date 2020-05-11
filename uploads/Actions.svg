@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 4">
+    <style>
+
+        @keyframes effect_transition {
+            0% {
+                fill: #4caf50;
+                stop-color: #4caf50
+            }
+
+            49% {
+                fill: #4caf50;
+                stop-color: #4caf50
+            }
+
+            50% {
+                fill: #f44336;
+                stop-color: #f44336
+            }
+
+            100% {
+                fill: #f44336;
+                stop-color: #f44336
+            }
+        }
+
+        .effect1 {
+            animation: effect_transition 20s infinite;
+        }
+
+        .effect2 {
+            animation: effect_transition 10s infinite;
+        }
+
+
+    </style>
+    <defs>
+        <linearGradient id="stroke" gradientUnits="userSpaceOnUse">
+
+            <stop offset="0" class="effect1">
+            </stop>
+
+            <stop offset="100%" class="effect2">
+            </stop>
+
+        </linearGradient>
+        <marker id='arrow-head' orient="auto" markerWidth='2' markerHeight='4' refX='0.1' refY='2'>
+            <path d='M0,0 V4 L2,2 Z' class="effect2">
+            </path>
+        </marker>
+    </defs>
+    <line x1="1" y1="2" x2="98" y2="2" marker-end='url(#arrow-head)' stroke-width='1' fill='none' 
+        stroke="url('#stroke')" d='M0,0 Q45,-20 90,0' />
+</svg>

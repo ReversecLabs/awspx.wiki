@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 4">
+    <style>
+        @keyframes access_transition {
+            0% {
+                fill: #ffeb3b;
+                stop-color: #ffeb3b;
+            }
+
+            24% {
+                fill: #ffeb3b;
+                stop-color: #ffeb3b;
+            }
+
+            25% {
+                fill: #d81b60;
+                stop-color: #d81b60;
+            }
+
+            49% {
+                fill: #d81b60;
+                stop-color: #d81b60;
+            }
+
+            50% {
+                fill: #303f9f;
+                stop-color: #303f9f;
+            }
+
+            74% {
+                fill: #303f9f;
+                stop-color: #303f9f;
+            }
+
+            75% {
+                fill: #00897b;
+                stop-color: #00897b;
+            }
+
+            99% {
+                fill: #00897b;
+                stop-color: #00897b;
+            }
+
+            100% {
+                fill: #5e35b1;
+                stop-color: #5e35b1;
+            }
+        }
+
+        @keyframes effect_transition {
+            0% {
+                fill: #4caf50;
+                stop-color: #4caf50
+            }
+
+            49% {
+                fill: #4caf50;
+                stop-color: #4caf50
+            }
+
+            50% {
+                fill: #f44336;
+                stop-color: #f44336
+            }
+
+            100% {
+                fill: #f44336;
+                stop-color: #f44336
+            }
+        }
+
+        @keyframes conditional_transition {
+            75% {
+                stroke-dasharray: 4 1;
+            }
+        }
+
+        .effect {
+            animation: effect_transition 30s infinite;
+        }
+
+        .access {
+            animation: access_transition 15s infinite;
+        }
+
+        .conditional {
+            animation: conditional_transition 15s infinite;
+        }
+    </style>
+    <defs>
+        <linearGradient id="stroke" gradientUnits="userSpaceOnUse">
+
+            <stop offset="0" class="effect">
+            </stop>
+
+            <stop offset="100%" class="access">
+            </stop>
+
+        </linearGradient>
+        <marker id='arrow-head' orient="auto" markerWidth='2' markerHeight='4' refX='0.1' refY='2'>
+            <path d='M0,0 V4 L2,2 Z' class="access">
+            </path>
+        </marker>
+    </defs>
+    <line x1="1" y1="2" x2="98" y2="2" marker-end='url(#arrow-head)' stroke-width='1' fill='none' class="conditional"
+        stroke="url('#stroke')" d='M0,0 Q45,-20 90,0' />
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 4">
+    <defs>
+        <marker id='arrow-head' orient="auto" markerWidth='2' markerHeight='4' refX='0.1' refY='2' fill="#999999">
+            <path d='M0,0 V4 L2,2 Z'>
+            </path>
+        </marker>
+    </defs>
+    <line x1="1" y1="2" x2="98" y2="2" marker-end='url(#arrow-head)' stroke-width='1' stroke="Maroon"
+        stroke-dasharray="4 1"
+        d='M0,0 Q45,-20 90,0' />
+</svg>
