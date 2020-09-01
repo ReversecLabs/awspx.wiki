@@ -377,4 +377,4 @@ With the exception of Patterns, these nodes will always include an additional la
 By default, the Neo4j database is available at <http://localhost:7474>.
 
 * Username: `neo4j`
-* Password: `neo4j`
+* Password: `password`
