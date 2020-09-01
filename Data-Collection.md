@@ -5,23 +5,24 @@ Once you're set up, you can run the ingestor, using [default](#default-options) 
 <pre>
 [root@localhost ~]# <a href="#ingestion"><b>awspx ingest</b><a>
 
-[-] The profile 'default' was not found. <a href="#prerequisites-aws-permissions">Would you like to create it? (y/n)</a> y
-AWS Access Key ID [None]: ****9XY7
-AWS Secret Access Key [None]: ****ks91
-Default region name [None]: eu-west-1
-Default output format [None]: 
-[+] Profile 'default' created (identity: arn:aws:iam::000000000000:user/awspx).
+ ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │                                                 Create profile                                                 │
+ ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+ │    AWS Access Key ID [None]:                                     ***************E9UX5                          │
+ │    AWS Secret Access Key [None]:                                 ***********************************Vukdh      │
+ │    Default region name [None]:                                                                                 │
+ │    Default output format [None]:                                                                               │
+ └────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+                                              Saved <a href="#profiles">profile</a> 'default'
 
-[+] <a href="#profiles">Profile</a>:   default (identity: arn:aws:iam::000000000000:user/awspx)
-[+] <a href="#supported-services">Services</a>:  IAM, EC2, S3, Lambda
-[+] <a href="#databases">Database</a>:  default.db
-[+] <a href="#regions">Region</a>:    eu-west-1
-
-[*] Commencing AWS::Iam::User, AWS::Iam::Role, AWS::Iam::Group, 
-               AWS::Iam::Policy, AWS::Iam::InstanceProfile ingestion
+      Identity: arn:aws:iam::000000000000:user/awspx                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
+      <a href="#supported-services">Services</a>: IAM, EC2, S3, Lambda
+      <a href="#databases">Database</a>: default.db
+      Account:  000000000000
+      <a href="#regions">Region</a>:   eu-west-1
 
 <b>...</b>
-[+] 56 potential <a href="#attacks">attacks</a> were discovered (successfully converged after 2 iterations)
+
 </pre>
 
 *Next, [explore this environment](#4-web-interface).*
@@ -78,8 +79,8 @@ The ingestor collects and processes AWS account data, expressing and storing it 
 |`--skip-arns`                   | Resources to exclude by ARN.                                                         |
 |`--skip-attacks`                | Attacks to exclude by name.                                                          |
 |`--skip-types`                  | Resources to exclude by type.                                                        |
-|`--skip-all-actions`            | Skip policy resolution (actions will not be processed).                              |
-|`--skip-all-attacks`            | Skip attack path computation (it can be run later with `awspx attacks`).             |
+|`--skip-actions-all`            | Skip policy resolution (actions will not be processed).                              |
+|`--skip-attacks-all`            | Skip attack path computation (it can be run later with `awspx attacks`).             |
 |`--quick`                       | Skips supplementary ingestion functions (i.e. speed at the cost of infromation).     |
 |`--verbose`                     | Enable verbose output.                                                               |
 
@@ -87,13 +88,13 @@ Run `awspx ingest --help` for a full list of ingestion options.
 
 ### Default options 
 
-*Running the ingestor without any arguments will default to the following behaviour:*
+*Running the ingestor without any arguments will default to the following behavior:*
 
 *  The [profile](#profiles) will be set to *default* (`--profile default`). 
 *  The [database](#databases) will be set to *default.db* (`--db default.db`)
 *  All [services](#supported-services) will be ingested
-*  Actions will automatically be resolved from Policy and ACL information (`--skip-all-actions false`)
-*  [Attack](#attacks) paths are computed automatically (`--skip-all-actions false --skip-all-attacks false`).
+*  Actions will automatically be resolved from Policy and ACL information (`--skip-actions-all False`)
+*  [Attack](#attacks) paths are computed automatically (`--skip-actions-all False --skip-attacks-all False`).
 
 ### Ingestion examples
 
@@ -131,7 +132,7 @@ Run `awspx ingest --help` for a full list of ingestion options.
 6.  Skipping Policy/ACL resolution (attacks will be skipped implicitly)
 
     ```bash
-    awspx ingest --skip-all-actions
+    awspx ingest --skip-actions-all
     ```
     
 ### Supported services
@@ -191,7 +192,7 @@ Run `awxpx db --help` for a full list of available options.
 | `--use`                    | Switch to the specified database.                 |
 | `--list              `     | List available databases.                         |
 | [`--load-zip`](#zip-files) | Create/overwrite database with ZIP file content.  |
-
+|`--verbose`                 | Enable verbose output.                            |
 ### Database Examples
 
 1. Listing all available databases
@@ -226,7 +227,7 @@ To load a ZIP, say `sample.zip` included with awspx, you can execute `awspx db -
 
 ## Attacks
 
-Attacks are the result of post-processing graph data to contextualize those actions that together constitute compromise. In graph terms, each new Attack that is discovered will translate to one or more new edges. Since this may give rise to additional attacks, this process is repeated until it converges, or the maximum number of iterations is reached. Attacks are automatically computed as part of the ingestion process unless explicitly excluded with `--skip-all-attacks`, or implicitly with `--skip-all-actions`.
+Attacks are the result of post-processing graph data to contextualize those actions that together constitute compromise. In graph terms, each new Attack that is discovered will translate to one or more new edges. Since this may give rise to additional attacks, this process is repeated until it converges, or the maximum number of iterations is reached. Attacks are automatically computed as part of the ingestion process unless explicitly excluded with `--skip-attacks-all`, or implicitly with `--skip-actions-all`.
 
 | Argument                        | Description                                                         |
 | ------------------------------- | ------------------------------------------------------------------- |
@@ -235,6 +236,7 @@ Attacks are the result of post-processing graph data to contextualize those acti
 | `--max-attack-iterations`       | Maximum number of iterations to run each attack (default 5).        |
 | `--max-attack-depth`            | Maximum search depth for attacks (default None).                    |
 | `--include-conditional-attacks` | Include conditional actions when computing attacks (default False). | 
+| `--verbose`                     | Enable verbose output.                                              |
 
 Run `awxpx attacks --help` for a full list of available options. 
 
