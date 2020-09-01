@@ -1,6 +1,6 @@
-**awspx** can be installed on either Linux or macOS and comes packaged with an [`INSTALL`](#install) script that will automatically create and setup a [Neo4j](https://neo4j.com/neo4j-graph-database/) Docker container that hosts awspx's [ingestor](#ingestor) and [web interface](#web-interface). The accompanying CLI, installed alongside this container, is a copy of this script, renamed to `/usr/local/bin/awspx` — which simply forwards commands to this container using `docker exec`. 
+**awspx** can be installed on either Linux or macOS and comes packaged with an [`INSTALL`](#install) script that will automatically pull and setup a [Neo4j](https://neo4j.com/neo4j-graph-database/) Docker container that hosts awspx's [ingestor](#ingestor) and [web interface](#web-interface). The accompanying CLI, installed alongside this container, is a copy of this script, renamed to `/usr/local/bin/awspx` — which simply forwards commands to this container using `docker exec`. 
 
-This container mounts `/opt/data` (or `${HOME}/bin/awspx` on macOS) and binds ports `TCP/80`, `TCP/7373`, `TCP/7474`, and `TCP/7687` on `localhost` by default. [Setting up remote access](#remote) will require additional steps.
+This container mounts `/opt/awspx/data` (or `${HOME}/bin/awspx/data` on macOS) and binds ports `TCP/80`, `TCP/7373`, `TCP/7474`, and `TCP/7687` on `localhost` by default. [Setting up remote access](#remote) will require additional steps.
 
 *Before proceeding, make sure Docker is installed.* 
 
@@ -39,13 +39,21 @@ ssh 10.0.0.50 \
 
 #### Modifying port bindings
 
-Alternatively, if you are hosting awspx on a trusted system, that has been designated a static IP address, you can do away with the overhead of setting up an SSH tunnel and modify `INSTALL`.  To allow remote access, change the value of `HOST` to your static address before running `INSTALL`. 
+Alternatively, if you are hosting awspx on a trusted system, that has been designated a static IP address, you can do away with the overhead of setting up an SSH tunnel and modify `INSTALL`. To allow remote access, find and alter the values associated with the `docker run` command  before running `INSTALL`. 
 
 ```bash
-WEBPORT=${WEBPORT:-80}
-HOST=${HOST:-127.0.0.1}
+    if docker run -itd \
+        --name awspx \
+        --hostname=awspx \
+        --env NEO4J_AUTH=neo4j/password \
+        -p 127.0.0.1:80:80 \
+        -p 127.0.0.1:7687:7687 \
+        -p 127.0.0.1:7373:7373 \
+        -p 127.0.0.1:7474:7474 \
+        -v ${MOUNT}/data:/opt/awspx/data \
+        --restart=always beatro0t/awspx:latest >/dev/null; then
 ```
-*The web interface will then be available on [http://`${HOST}`](http://localhost).*
+*For further information, see https://docs.docker.com/engine/reference/commandline/run/*
 
 ### Troubleshooting
 
