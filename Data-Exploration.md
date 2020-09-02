@@ -14,20 +14,20 @@ The search bar — *located bottom-most of the screen* — lets you to find inge
 
 The graph is the main drawing area in which nodes and edges are displayed. It serves as the primary component for visualizing resources, relationships, and effective access. 
 
-|  Description                                       |  Action               |
-|  ------------------------------------------------  |  -------------------  |
-|  Select node or edge / show [properties](#3-properties)  |  <kbd>left-click</kbd>   |
-|  Open [node context menu](#4-node-context-menu)|  <kbd>right-click</kbd>                   |
-|  Expand/Collapse                                   |  <kbd>double-click</kbd>                  |
-|  Select all                                        |  <kbd>Ctrl</kbd> + <kbd>a</kbd>           |
-|  Box select                                        |  <kbd>Ctrl</kbd> + <kbd>mouse-drag</kbd>  |
-|  Remove selected nodes                             |  <kbd>Delete</kbd>                        |
-|  Pan or move selected node                         |  <kbd>mouse-drag</kbd>                    |
-|  Zoom in or out                                    |  <kbd>mouse-scroll</kbd>                  |
-|  Rerun layout                                      |  <kbd>Alt</kbd> + <kbd>Enter</kbd>        |
-|  Toggle selection                                  |  <kbd>Ctrl</kbd> + <kbd>left-click</kbd>  |
-|  Close properties                                  |  <kbd>Escape</kbd>                        |
-|  [Open search bar](#1-search-bar)                  |  <kbd>Ctrl</kbd> + <kbd>s</kbd>           |
+|  Description                                             | Action                                    |
+|  ------------------------------------------------------- |  ---------------------------------------- |
+|  Select node or edge / show [properties](#3-properties)  |  <kbd>left-click</kbd>                    |
+|  Open [node context menu](#4-node-context-menu)          |  <kbd>right-click</kbd>                   |
+|  Expand/Collapse                                         |  <kbd>double-click</kbd>                  |
+|  Select all                                              |  <kbd>Ctrl</kbd> + <kbd>a</kbd>           |
+|  Box select                                              |  <kbd>Ctrl</kbd> + <kbd>mouse-drag</kbd>  |
+|  Remove selected nodes                                   |  <kbd>Delete</kbd>                        |
+|  Pan or move selected node                               |  <kbd>mouse-drag</kbd>                    |
+|  Zoom in or out                                          |  <kbd>mouse-scroll</kbd>                  |
+|  Rerun layout                                            |  <kbd>Alt</kbd> + <kbd>Enter</kbd>        |
+|  Toggle selection                                        |  <kbd>Ctrl</kbd> + <kbd>left-click</kbd>  |
+|  Close properties                                        |  <kbd>Escape</kbd>                        |
+|  [Open search bar](#1-search-bar)                        |  <kbd>Ctrl</kbd> + <kbd>s</kbd>           |
 
 *See [schema](#schema) for additional information on how these nodes and edges are displayed and what they represent.*
 
@@ -41,10 +41,10 @@ The context menu — *activated by right-clicking on a node* — provides search
 
 | Action | Description | 
 | ------ | ----------- |
-| <a id="inbound-paths-button">![](https://materialdesignicons.com/api/download/icon/png/379B9D93-434B-46E7-9ABC-CAFAB694B209/16/FFFFFF/1/000000/1/16/4/map-marker) **Inbound Paths**</a> | [What can get here (*effectively*)?](#inbound-paths-e-g-effective-admin) |
-| <a id="outbound-paths-button">![](https://materialdesignicons.com/api/download/icon/png/0C1B9015-C0F4-4710-87D2-BA7B710943F2/16/FFFFFF/1/000000/1/16/4/map-marker-up) **Outbound Paths**</a> | [Where can I go from here (*effectively*)?](#outbound-paths-e-g-tom) |
-| <a id="inbound-actions-button">![](https://materialdesignicons.com/api/download/icon/png/A0F96469-2C19-48B6-A054-3F48656CE24F/16/FFFFFF/1/000000/1/16/4/chevron-right-circle) **Inbound Actions**</a> | [What can be done here (*directly*)?](#inbound-actions-e-g-top-secret-txt) |
-| <a id="outbound-actions-button">![](https://materialdesignicons.com/api/download/icon/png/9AA7CA11-776D-413A-A08F-9E21AF0F963B/16/FFFFFF/1/000000/1/16/4/chevron-right-circle-outline) **Outbound Actions**</a> | [What can I do from here (*directly*)?](#outbound-actions-e-g-all-aws-accounts) |
+| <a name="inbound-paths-button">![](https://materialdesignicons.com/api/download/icon/png/379B9D93-434B-46E7-9ABC-CAFAB694B209/16/FFFFFF/1/000000/1/16/4/map-marker) **Inbound Paths**</a> | [What can get here (*effectively*)?](#inbound-paths-e-g-effective-admin) |
+| <a name="outbound-paths-button">![](https://materialdesignicons.com/api/download/icon/png/0C1B9015-C0F4-4710-87D2-BA7B710943F2/16/FFFFFF/1/000000/1/16/4/map-marker-up) **Outbound Paths**</a> | [Where can I go from here (*effectively*)?](#outbound-paths-e-g-tom) |
+| <a name="inbound-actions-button">![](https://materialdesignicons.com/api/download/icon/png/A0F96469-2C19-48B6-A054-3F48656CE24F/16/FFFFFF/1/000000/1/16/4/chevron-right-circle) **Inbound Actions**</a> | [What can be done here (*directly*)?](#inbound-actions-e-g-top-secret-txt) |
+| <a name="outbound-actions-button">![](https://materialdesignicons.com/api/download/icon/png/9AA7CA11-776D-413A-A08F-9E21AF0F963B/16/FFFFFF/1/000000/1/16/4/chevron-right-circle-outline) **Outbound Actions**</a> | [What can I do from here (*directly*)?](#outbound-actions-e-g-all-aws-accounts) |
 
 
 #### 5. Side bar
@@ -91,7 +91,7 @@ So how do you use this thing anyway? To answer this question, we're going to exp
 
 ### *Load the sample dataset (optional)*
 
-To do this, we're going to load the sample dataset distributed with awspx. If you have awspx [set up](Quick start) you can load this dataset yourself by running these two commands:
+To do this, we're going to load the sample dataset distributed with awspx. If you have awspx [set up](Setup) you can load this dataset yourself by running these two commands:
 
 ```
 awspx db --load-zip sample.zip
@@ -108,7 +108,7 @@ Like Bloodhound, one of awspx's core functions is to show paths from positions o
 
 The obvious question is then *what can get to Effective Admin?* We can find these paths by typing "Effective Admin" into the [search bar](#1-search-bar) and adding this pseduo-policy to the graph. 
 
-*You can bring up this node's [context menu](#4-node-context-menu) by right clicking on it. Selecting [Inbound Paths](#inbound-paths-button) will produce a graph that looks similar to this:*
+*You can bring up this node's [context menu](#4-node-context-menu) by right clicking on it. Selecting [Inbound Paths](inbound-paths-button) will produce a graph that looks similar to this:*
 
 [[uploads/InboundPaths.png]]
 
