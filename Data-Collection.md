@@ -5,17 +5,17 @@ Once you're set up, you can run the ingestor, using [default](#default-options) 
 <pre>
 [root@localhost ~]# <a href="#ingestion"><b>awspx ingest</b><a>
 
- ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
- │                                                 Create profile                                                 │
- ├────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
- │    AWS Access Key ID [None]:                                     ***************E9UX5                          │
- │    AWS Secret Access Key [None]:                                 ***********************************Vukdh      │
- │    Default region name [None]:                                                                                 │
- │    Default output format [None]:                                                                               │
- └────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-                                              Saved <a href="#profiles">profile</a> 'default'
+ ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+ │                                 Create profile                                                 │
+ ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+ │    AWS Access Key ID [None]:                     ***************E9UX5                          │
+ │    AWS Secret Access Key [None]:                 ***********************************Vukdh      │
+ │    Default region name [None]:                                                                 │
+ │    Default output format [None]:                                                               │
+ └────────────────────────────────────────────────────────────────────────────────────────────────┘
+                               Saved <a href="#profiles">profile</a> 'default'
 
-      Identity: arn:aws:iam::000000000000:user/awspx                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  
+      Identity: arn:aws:iam::000000000000:user/awspx                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
       <a href="#supported-services">Services</a>: IAM, EC2, S3, Lambda
       <a href="#databases">Database</a>: default.db
       Account:  000000000000
