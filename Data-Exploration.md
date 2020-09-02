@@ -152,7 +152,7 @@ These two questions are facilitated by [inbound](inbound-actions-e-g-top-secret-
 
 Suppose we had some top secret asset, say an S3 object representing our crown jewels, which quite unimaginatively was called `top-secret.txt`. Naturally, we would like to know what has access to this resource. In our case, what we're trying to avoid at all costs is unauthorized read access: i.e. `s3:GetObject`; however, if the scenario differed, our primary concern could just as well be something like write access, if this asset was, say, our website — *context is important*.
 
-We can quickly identify who or what can read `top-secret.txt`, or do anything else to it by: searching for it, right-clicking on it, and selecting [Inbound Actions][(#inbound-actions-button):
+We can quickly identify who or what can read `top-secret.txt`, or do anything else to it by: searching for it, right-clicking on it, and selecting ![](https://materialdesignicons.com/api/download/icon/png/A0F96469-2C19-48B6-A054-3F48656CE24F/16/FFFFFF/1/000000/1/16/4/chevron-right-circle) (_Inbound Actions_):
 
 [[uploads/InboundActionsTopSecret.png]]
 
