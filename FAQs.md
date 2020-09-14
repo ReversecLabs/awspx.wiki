@@ -1,14 +1,14 @@
 #### What are the recommended system requirements? 
 
-> We've had trouble with *t2.micro* instances, so at the very least, more than 1GB RAM, 1vCPU, etc. 4GB RAM might be overkill but so far it seems pretty reliable for most cases. For particularly large envioronments, we've increased this amount by quite a lot. 
-
-#### How do I debug CLI errors?
-
-> The `awspx` CLI forwards all commands to the `awspx` docker container. To enter this container's context run: `docker exec -it awspx bash`. From here, you can install supporting packages (e.g. `awscli`, `vim`, etc) using `apt` and approach the problem as you would under usual circumstances. A good starting point would probably be to try and recreate the issue without the complexity added by the CLI. E.g. to test the validility of your credentials, you could run `aws sts get-caller-identity`. 
+> We've had trouble with *t2.micro* instances, so at the very least, more than 1GB RAM, 1vCPU, etc. 4GB RAM might be overkill but so far it seems pretty reliable for most cases. For particularly large environments, we've increased this amount by quite a lot. 
 
 #### [How do I remotely access the web interface?](Setup#configuring-remote-access-optional)
 
->  The preferred way to do this is to [setup an SSH tunnel](Setup#setting-up-an-ssh-tunnel). You can also [modify the `INSTALL` script](Setup#modifying-port-bindings) to bind to an interface other than your local adapter (not recommended unless you have a static IP). 
+> By default, awspx is only accessible from your local adapter. The preferred way to configure remote access is to [setup an SSH tunnel](Setup#setting-up-an-ssh-tunnel). You can also [modify the `INSTALL` script](Setup#modifying-port-bindings) to bind to an interface other than your local adapter (not recommended unless you have a static IP and are operating on a trusted network). For example, you can replace `127.0.0.1` with `0.0.0.0` to expose awspx on all interfaces.
+
+#### How do I debug CLI errors?
+
+> The `awspx` CLI forwards all commands to the `awspx` docker container. To enter this container's context, run: `docker exec -it awspx bash`. From here, you can install supporting packages (e.g. `awscli`, `vim`, etc) using `apt` and approach the problem as you would under usual circumstances. A good starting point would probably be to try and recreate the issue without the additional complexity added by the CLI. E.g. to test the validity of your credentials, you could run `aws sts get-caller-identity`. 
 
 #### How long does the ingestor take to run? 
 
@@ -18,11 +18,11 @@
 
 > The short answer is: *skip anything that's not interesting, or relevant*. If you're only interested in users, groups, roles, instance profiles, and policies, then running `awspx ingest --services IAM` would speed things up significantly. If you're only interested in public buckets, then `awspx ingest --services S3 --only-types AWS::S3::Bucket` would be the way to go.  
 
-> Try and be as specific as you can afford to be without sacrificing potentially useful infromation. For more options, see [Ingestion Options](Data-Collection#ingestion).
+> Try and be as specific as you can afford to be without sacrificing potentially useful information. For more options, see [Ingestion Options](Data-Collection#ingestion).
 
 #### Why does ingesting S3 take so long? 
 
-> S3 buckets can comprise of many, *many* objects — for which, one or more requests must be made. This can take a long time. If there is a particular bucket (*logs* for example) that's hindering ingestion progress, you can skip it; or you can ignore S3 Objects altogether; or exclude S3 from the list of ingested services. 
+> S3 buckets can comprise of many, *many* objects — for which, one or more requests must be made. This can take a long time. If there is a particular bucket (*logs* for example) that's hindering ingestion progress, you can skip it, ignore S3 Objects altogether, or exclude S3 from the list of ingested services. 
 
 #### I've loaded a ZIP, why are there no attacks? 
 
@@ -30,7 +30,7 @@
 
 #### Why do attacks include false positives? 
 
-> Attacks are computing using a graph-based search that presently only considers `Allow` actions. This means it is possible there are policies denying the very actions giving rise to attack. See [below](#why-do-attacks-not-consider-deny-actions) for further details on `Deny` actions.
+> Attacks are computing using a graph-based search that presently only considers `Allow` actions. This means it's possible there are policies denying the very actions giving rise to an attack. See [below](#why-do-attacks-not-consider-deny-actions) for further details on `Deny` actions.
 
 #### Why do attacks not consider `Deny` actions?
 
