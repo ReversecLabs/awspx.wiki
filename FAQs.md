@@ -4,7 +4,7 @@
 
 #### [How do I remotely access the web interface?](Setup#configuring-remote-access-optional)
 
-> By default, awspx is only accessible from your local adapter. The preferred way to configure remote access is to [setup an SSH tunnel](Setup#setting-up-an-ssh-tunnel). You can also [modify the `INSTALL` script](Setup#modifying-port-bindings) to bind to an interface other than your local adapter (not recommended unless you have a static IP and are operating on a trusted network). For example, you can replace `127.0.0.1` with `0.0.0.0` to expose awspx on all interfaces.
+> By default, _awspx is only accessible from your local adapter_. The preferred way to configure remote access is to [setup an SSH tunnel](Setup#setting-up-an-ssh-tunnel) post-installation; however, if this is not viable, you can also [modify the `INSTALL` script](Setup#modifying-port-bindings) to bind to an interface other than your local adapter (not recommended unless you are operating on a trusted network). For example, you can replace `127.0.0.1` with `0.0.0.0` to expose awspx on all interfaces.
 
 #### How do I debug CLI errors?
 
