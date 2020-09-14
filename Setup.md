@@ -39,7 +39,7 @@ ssh 10.0.0.50 \
 
 #### Modifying port bindings
 
-Alternatively, if you are hosting awspx on a trusted system, that has been designated a static IP address, you can do away with the overhead of setting up an SSH tunnel and modify `INSTALL`. To allow remote access, find and alter the values associated with the `docker run` command  before running `INSTALL`. 
+Alternatively, if you are hosting awspx on a trusted system, that has been designated a static IP address, you can do away with the overhead of setting up an SSH tunnel my modifying `INSTALL`. To allow remote access, find and alter the values associated with the `docker run` command before running `INSTALL`.
 
 ```bash
     if docker run -itd \
