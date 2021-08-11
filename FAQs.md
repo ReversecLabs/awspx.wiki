@@ -10,6 +10,14 @@
 
 > The `awspx` CLI forwards all commands to the `awspx` docker container. To enter this container's context, run: `docker exec -it awspx bash`. From here, you can install supporting packages (e.g. `awscli`, `vim`, etc) using `apt` and approach the problem as you would under usual circumstances. A good starting point would probably be to try and recreate the issue without the additional complexity added by the CLI. E.g. to test the validity of your credentials, you could run `aws sts get-caller-identity`. 
 
+#### Why doesn't `sudo awspx ingest --env` work?
+
+> By default, `sudo` will not preserve environment variables. This means environment variables set in a user context, such as credentials, will be unavailable to the CLI once the `sudo` has actually taken place. The CLI will subsequently pass along empty credential values and AWS authentication will fail. 
+
+> To ensure these values are not discarded by `sudo`, you can use its `--preserve-env` option:
+
+```sudo --preserve-env=AWS_ACCESS_KEY_ID,AWS_SESSION_TOKEN,AWS_SECURITY_TOKEN awspx ingest --env```
+
 #### How long does the ingestor take to run? 
 
 > Unfortunately, there isn't a good answer to this question: it depends on the size of the account and the resources in it. Certain services, such as S3, are known to be *particularly* time-consuming (as discussed [here](#why-does-ingesting-s3-take-so-long)), whereas others are relatively quick (e.g. IAM). That being said, for an account with a few hundred resources, ingestion should take minutes or hours rather than days (see [below](#how-can-i-speed-ingestion-up) for guidance on how to speed ingestion up). 
