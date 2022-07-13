@@ -185,7 +185,7 @@ Run `awspx profile --help` for a full list of profile options:
 
 Each database corresponds to a single `.db` file used by Neo4j and, by extension, awpsx's web interface. These files are created by the ingestor and named according to the [profile](#profiles) that was used at runtime. 
 
-Run `awxpx db --help` for a full list of available options. 
+Run `awspx db --help` for a full list of available options. 
 
 | Argument                   | Description                                       |
 | -------------------------- | ------------------------------------------------- | 
